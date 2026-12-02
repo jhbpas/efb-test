@@ -10,6 +10,12 @@
   --inputCellBorder: #20124D;
 }
 
+html {
+  /* Kijkt naar breedte (vw), hoogte (dvh) en een vaste basis (rem),
+     begrensd tussen een minimum en maximum in pixels */
+  font-size: clamp(13px, calc(0.55rem + 0.55vw + 0.25dvh), 22px);
+}
+
 * {
   box-sizing: border-box;
 }
