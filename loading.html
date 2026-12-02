@@ -1,16 +1,133 @@
-<!DOCTYPE html>
-
-<html lang="nl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OCA EFB</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-
-<body><div class="mainArea">
+<head></head><body></body>
+<div class="mainArea">
 
 
+    <div class="Row" style="flex: 1 1 0">
 
-</div></body>
-</html>
+        <!-- #region LOADING SELECTION --><div class="Box" style="flex: 1 1 0">
+            <div class="Column" style="flex: 1 1 0">
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left" style="flex:  2 1 0">TRIP TIME</div>
+                <div class="Input" style="flex:  2 1 0"><input type="text" id="tripTimeInput" placeholder="_ : _" ></div>
+            </div>
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left" style="flex:  2 1 0">ALTN TIME</div>
+                <div class="Input" style="flex:  2 1 0"><input type="text" id="altnTimeInput" placeholder="_ : _" ></div>
+            </div>
+            <div class="Row" style="flex: 1 1 0">
+            </div>
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left" style="flex:  2 1 0">FRONT PAX</div>
+                <div class="Input" style="flex:  1 1 0"><input type="text" id="frontLeftPaxInput" placeholder="_ _" ></div>
+                <div class="Input" style="flex:  1 1 0"><input type="text" id="frontRightPaxInput" placeholder="_ _" ></div>
+            </div>
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left" style="flex:  2 1 0">REAR PAX</div>
+                <div class="Input" style="flex:  1 1 0"><input type="text" id="rearLeftPaxInput" placeholder="_ _" ></div>
+                <div class="Input" style="flex:  1 1 0"><input type="text" id="rearRightPaxInput" placeholder="" ></div>
+            </div>
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left" style="flex:  2 1 0">FRONT BAG</div>
+                <div class="Input" style="flex:  2 1 0"><input type="text" id="frontBagageInput" placeholder="_ _" ></div>
+            </div>
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left" style="flex:  2 1 0">REAR BAG</div>
+                <div class="Input" style="flex:  2 1 0"><input type="text" id="rearBagageInput" placeholder="_ _" ></div>
+            </div>
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left" style="flex:  2 1 0">FUEL LOAD</div>
+                <div class="Input" style="flex:  2 1 0"><input type="text" id="fuelInput" placeholder="_ _" ></div>
+            </div>
+            <div class="Row" style="flex: 0.7 1 0">
+                <div class="Special left" style="flex:  2 1 0">MASS REM</div>
+                <div class="Special" style="flex:  2 1 0" id="massRemainingOutput">_ kg</div>
+            </div>
+            <div class="Row" style="flex: 0.7 1 0">
+                <div class="Special left" style="flex:  2 1 0">FUEL REM</div>
+                <div class="Special" style="flex:  2 1 0" id="fuelRemainingOutput">_ L</div>
+            </div>
+            </div>
+            <!-- #endregion -->
+        </div>
+
+        <!-- #region LOADING GRAPH --><div class="Box" style="flex: 1 1 0">
+        <!-- #endregion -->
+        </div>
+
+    </div>
+
+    <div class="Row" style="flex: 1 1 0">
+
+        <!-- #region WEIGHTS TABLE --><div class="Box" style="flex: 1 1 0; box-shadow: inset 0 0 0 0; padding: 0px;">
+
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left" style="flex:  1 1 0;"></div>
+                <div class="Output right borders" style="flex:  1 1 0;">MASS</div>
+                <div class="Output right borders" style="flex:  1 1 0;">ARM</div>
+                <div class="Output right borders" style="flex:  1 1 0;">MOMENT</div>
+            </div>
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Special left" style="flex:  1 1 0;"></div>
+                <div class="Special right borders" style="flex:  1 1 0;">kg</div>
+                <div class="Special right borders" style="flex:  1 1 0;">m</div>
+                <div class="Special right borders" style="flex:  1 1 0;">km*m</div>
+            </div>
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left borders" style="flex:  1 1 0;">BEM</div>
+                <div class="Output right borders" id="bemMass" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="bemArm" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="bemMoment" style="flex:  1 1 0;">_ _</div>
+            </div>
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left borders" style="flex:  1 1 0;">F PAX</div>
+                <div class="Output right borders" id="frontPaxMass" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="frontPaxArm" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="frontPaxMoment" style="flex:  1 1 0;">_ _</div>
+            </div>
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left borders" style="flex:  1 1 0;">R PAX</div>
+                <div class="Output right borders" id="rearPaxMass" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="rearPaxArm" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="rearPaxMoment" style="flex:  1 1 0;">_ _</div>
+            </div>    
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left borders" style="flex:  1 1 0;">F BAG</div>
+                <div class="Output right borders" id="frontBagMass" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="frontBagArm" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="frontBagMoment" style="flex:  1 1 0;">_ _</div>
+            </div>
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left borders" style="flex:  1 1 0;">R BAG</div>
+                <div class="Output right borders" id="rearBagMass" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="rearBagArm" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="rearBagMoment" style="flex:  1 1 0;">_ _</div>
+            </div> 
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left borders" style="flex:  1 1 0;">ZFM</div>
+                <div class="Output right borders" id="zfmMass" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="zfmArm" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="zfmMoment" style="flex:  1 1 0;">_ _</div>
+            </div>
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left borders" style="flex:  1 1 0;">FOB</div>
+                <div class="Output right borders" id="fobMass" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="fobArm" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="fobMoment" style="flex:  1 1 0;">_ _</div>
+            </div>                
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left borders" style="flex:  1 1 0;">RM</div>
+                <div class="Output right borders" id="rmMass" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="rmArm" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="rmMoment" style="flex:  1 1 0;">_ _</div>
+            </div>                                               
+        <!-- #endregion -->
+        </div>
+
+        <!-- #region FUEL CALCULATIONS --><div class="Box" style="flex: 1 1 0">
+        <!-- #endregion -->
+        </div>
+
+    </div>        
+
+
+</div>

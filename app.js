@@ -48,7 +48,7 @@ navButtons.forEach((button) => {
 
 // Load the first tab on startup
 if (navButtons.length > 0) {
-  loadScreen(navButtons[0].dataset.pad, navButtons[0]);
+  loadScreen(navButtons[1].dataset.pad, navButtons[1]);
 }
 
 contentArea.addEventListener("input", (event) => {
