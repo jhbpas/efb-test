@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCA EFB</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body><div class="mainArea">
+
+
+<!-- #region AIRCRAFT SELECTION --><div class="Box" style="flex: 3 1 0">
+    <div class="Row">
+        <div class="Output left" style="flex:  1 1 0">REG</div>
+        <div class="Input"  style="flex:  1 1 0"><input type="text" id="registrationInput" placeholder="PH-ZVE" ></div>
+        <div class="Output" style="flex:  1 1 0">MODEL</div>
+        <div class="Output left" style="flex:  2.0 1 0" id="modelOutput">Pmentor</div>
+        <div class="Output left" style="flex:  0.6 1 0">NIGHT?</div>
+        <div class="Output left" style="flex:  0.6 1 0; background-color: var(--inputCellBackground);" id="nightOutput">No</div>
+    </div>
+    <!-- #endregion -->
+</div>
+
+
+<div class="Row" style="flex: 45 1 0">
+
+  <!-- #region AIRFIELD SELECTION --><div class="Box" style="flex: 5 1 0">
+    <div class="Column" style="flex: 1 1 0">
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left" style="flex:  1 1 0"></div>
+            <div class="Output" style="flex:  1 1 0">ORIGIN</div>
+            <div class="Output" style="flex:  1 1 0">DEST</div>
+            <div class="Output" style="flex:  1 1 0">ALTN</div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left" style="flex: 1 1 0">ICAO</div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="originFieldInput" placeholder="EHLE" ></div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="destFieldInput" placeholder="EHLE" ></div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="altnFieldInput" placeholder="EHTE" ></div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left" style="flex:  1 1 0">RWY</div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="originRwyInput" placeholder="23R" ></div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="destRwyInput" placeholder="23L" ></div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="altnRwyInput" placeholder="23L" ></div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left" style="flex:  1 1 0">COND</div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="originCondInput" placeholder="23R" ></div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="destCondInput" placeholder="23L" ></div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="altnCondInput" placeholder="23L" ></div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left" style="flex:  1 1 0">QNH</div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="originQnhInput" placeholder="1013" ></div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="destQnhInput" placeholder="1013" ></div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="altnQnhInput" placeholder="1013" ></div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left" style="flex:  1 1 0">OAT</div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="originOatInput" placeholder="15" ></div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="destOatInput" placeholder="15" ></div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="altnOatInput" placeholder="15" ></div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left" style="flex:  1 1 0">WIND</div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="originWindInput" placeholder="230/12" ></div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="destWindInput" placeholder="230/12" ></div>
+            <div class="Input"  style="flex:  1 1 0"><input type="text" id="altnWindInput" placeholder="230/12" ></div>
+        </div>
+        <div class="Row" style="flex: 0.7 1 0">
+            <div class="Output left" style="flex:  1 1 0">HW/X</div>
+            <div class="Output" style="flex:  1 1 0" id="originHwxOutput">▲ 2 . ◀ 5</div>
+            <div class="Output" style="flex:  1 1 0" id="destHwxOutput">▼ 4 . ▶ 7</div>
+            <div class="Output" style="flex:  1 1 0" id="altnHwxOutput">▼ 4 . ▶ 7</div>
+        </div>
+        <div class="Row" style="flex: 0.7 1 0">
+            <div class="Special left" style="flex:  1 1 0">SCR</div>
+            <div class="Special" style="flex:  1 1 0" id="originWxSourceOutput">EHLE</div>
+            <div class="Special" style="flex:  1 1 0" id="destWxSourceOutput">EHLE</div>
+            <div class="Special" style="flex:  1 1 0" id="altnWxSourceOutput">EHDL</div>
+        </div>              
+        <div class="Row" style="flex: 0.7 1 0">
+            <div class="Special left" style="flex:  1 1 0">AGE</div>
+            <div class="Special" style="flex:  1 1 0" id="originWxAgeOutput">7 min</div>
+            <div class="Special" style="flex:  1 1 0" id="destWxAgeOutput">18 min</div>
+            <div class="Special" style="flex:  1 1 0" id="altnWxAgeOutput">6 min</div>
+        </div>                     
+    </div>
+    <!-- #endregion -->
+  </div>
+
+  <!-- #region LOADING SELECTION --><div class="Box" style="flex: 3 1 0">
+      <div class="Column" style="flex: 1 1 0">
+        <div class="Row" style="flex: 1 1 0">
+          <div class="Output left" style="flex:  2 1 0">TRIP TIME</div>
+          <div class="Input" style="flex:  2 1 0"><input type="text" id="tripTimeInput" placeholder="01:35" ></div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+          <div class="Output left" style="flex:  2 1 0">ALTN TIME</div>
+          <div class="Input" style="flex:  2 1 0"><input type="text" id="altnTimeInput" placeholder="00:30" ></div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+          <div class="Output left" style="flex:  2 1 0">FRONT PAX</div>
+          <div class="Input" style="flex:  1 1 0"><input type="text" id="frontLeftPaxInput" placeholder="90" ></div>
+          <div class="Input" style="flex:  1 1 0"><input type="text" id="frontRightPaxInput" placeholder="70" ></div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+          <div class="Output left" style="flex:  2 1 0">REAR PAX</div>
+          <div class="Input" style="flex:  1 1 0"><input type="text" id="rearLeftPaxInput" placeholder="" ></div>
+          <div class="Input" style="flex:  1 1 0"><input type="text" id="rearRightPaxInput" placeholder="" ></div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+          <div class="Output left" style="flex:  2 1 0">FRONT BAG</div>
+          <div class="Input" style="flex:  2 1 0"><input type="text" id="frontBagageInput" placeholder="5" ></div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+          <div class="Output left" style="flex:  2 1 0">REAR BAG</div>
+          <div class="Input" style="flex:  2 1 0"><input type="text" id="rearBagageInput" placeholder="" ></div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+          <div class="Output left" style="flex:  2 1 0">FUEL LOAD</div>
+          <div class="Input" style="flex:  2 1 0"><input type="text" id="fuelInput" placeholder="100" ></div>
+        </div>
+        <div class="Row" style="flex: 0.7 1 0">
+          <div class="Special left" style="flex:  2 1 0">MASS REM</div>
+          <div class="Special" style="flex:  1 1 0" id="massRemainingOutput">28</div>
+          <div class="Special" style="flex:  1 1 0">kg</div>            
+        </div>
+        <div class="Row" style="flex: 0.7 1 0">
+          <div class="Special left" style="flex:  2 1 0">FUEL REM</div>
+          <div class="Special" style="flex:  1 1 0" id="fuelRemainingOutput">28</div>
+          <div class="Special" style="flex:  1 1 0">L</div>            
+        </div>
+      </div>
+      <!-- #endregion -->
+  </div>
+
+</div>  
+
+
+<!-- #region PERFORMANCE FIGURES --><div class="Box" style="flex: 12 1 0">PERFORMANCE FIGURES
+<!-- #endregion -->
+</div>
+
+<!-- #region PERFORMANCE GRAPH --><div class="Box" style="flex: 12 1 0">PERFORMANCE GRAPH
+<!-- #endregion -->
+</div>
+
+<!-- #region WARNING FIELD --><div class="Box" style="flex: 12 1 0">
+    <div class="Column" style="flex: 1 1 0; ">
+        <div class="Output left" style="flex:  1 1 0; border: 1px; border-color: var(--colorBorders);">AUTO WARNINGS</div>
+        <div class="Warnings leftTop" style="flex: 10 1 0" id="autoWarningsField">All checks ok!</div>
+    </div>
+    <!-- #endregion -->
+</div>
+
+
+</div></body>
+</html>

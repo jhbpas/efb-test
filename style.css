@@ -1,0 +1,163 @@
+:root {
+  --colorHiddenBorders: #197e4d00;
+  --colorBackground: #20124D;
+  --colorText: #ffffff;
+  --colorSpecialText: #8E7CC3;
+  --colorBorders: #8E7CC3;
+  --colorSelectedTab: #8E7CC3;
+  --inputCellBackground: #ffffff;
+  --colorInputText: #000000;
+  --inputCellBorder: #20124D;
+}
+
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+    background-color: var(--colorBackground);
+    color: var(--colorText);
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    display: grid;
+    font-size: clamp(12px, min(2vw, 2vh), 45px);
+}
+
+.mainArea {
+  padding: 1vw;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.Column {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: inset 0 0 0 1px var(--colorHiddenBorders);
+}
+
+.Row {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  align-items: stretch;  
+  box-shadow: inset 0 0 0 1px var(--colorHiddenBorders);
+}
+
+.Box{
+  display: grid;
+  margin: 1vw;
+  padding: 1vw;
+  box-shadow: inset 0 0 0 1px var(--colorBorders);
+}
+
+.Output,.Special,.Input,.Warnings {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 0 1px var(--colorHiddenBorders);
+    color: var(--colorText);
+}
+
+.Output {
+  color: var(--colorText);
+}
+
+.Special {
+  color: var(--colorSpecialText);
+  font-style: italic;
+}
+
+.Warnings {
+  background-color: var(--colorSelectedTab);
+  color: var(--colorText);
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  box-shadow: inset 0 0 0 1px var(--colorBorders);
+  padding-left: 5px; padding-top: 5px
+}
+
+.Input {
+  padding: 0;
+  background-color: var(--inputCellBackground);
+  color: var(--colorInputText);
+  box-shadow: inset 0 0 0 1px var(--inputCellBorder);
+}
+
+.Input input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 6px;
+  margin: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: center;
+}
+
+.Input:focus-within {
+  background-color: var(--colorSelectedTab);
+  color: var(--colorText);
+}
+
+
+/* Modifiers */
+.small {
+  font-size: 0.8em;
+}
+
+.large {
+  font-size: 1.3em;
+}
+
+.Output.left,
+.Special.left,
+.Input.left {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.Output.leftTop,
+.Special.leftTop,
+.Input.leftTop {
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+
+/* #region BottomBar */
+#navbar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background-color: var(--colorBackground);
+  border-top: 1px solid var(--colorBorders);
+}
+
+.nav-btn {
+  padding: 14px 8px;
+  border: none;
+  background: transparent;
+  color: var(--colorText);
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.nav-btn.actief {
+  background-color: var(--colorSelectedTab);
+  color: var(--colorText);
+}
+/* #endregion */
