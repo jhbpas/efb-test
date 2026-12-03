@@ -446,5 +446,29 @@ function initEnvelopeInCurrentTab(data = dummyCgData) {
 // #endregion
 
 // #region STARTUP
+console.log("STARTUP reached. SW supported:", "serviceWorker" in navigator);
+
+function registerEfbServiceWorker() {
+  if (!("serviceWorker" in navigator)) {
+    console.warn("Service workers not supported in this browser/context.");
+    return;
+  }
+
+  navigator.serviceWorker
+    .register("./service-worker.js")
+    .then((reg) => {
+      console.log("SW registered with scope:", reg.scope);
+    })
+    .catch((err) => {
+      console.error("SW registration error:", err);
+    });
+}
+
+if (document.readyState === "complete") {
+  registerEfbServiceWorker();
+} else {
+  window.addEventListener("load", registerEfbServiceWorker);
+}
+
 startRunwayDatabaseSync();
 // #endregion
