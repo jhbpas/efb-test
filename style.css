@@ -9,6 +9,7 @@
   --colorInputText: #000000;
   --colorInputTextPlaceholder: #8E7CC3;
   --inputCellBorder: #20124D;
+  --colorTableEmphasis: #38286b;
 }
 
 
@@ -139,6 +140,7 @@ input::placeholder {
   text-align: left;
   padding-left: 5px;
 }
+
 .Output.right,
 .Special.right,
 .Input.right {
@@ -146,6 +148,14 @@ input::placeholder {
   text-align: right;
   padding-right: 5px;
 }
+
+.Output.top,
+.Special.top,
+.Input.top {
+  justify-content: flex-start;
+  padding-left: 5px;
+}
+
 
 .Output.leftTop,
 .Special.leftTop,

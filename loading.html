@@ -50,14 +50,6 @@
             <!-- #endregion -->
         </div>
 
-        <!-- #region LOADING GRAPH --><div class="Box" style="flex: 1 1 0">
-        <!-- #endregion -->
-        </div>
-
-    </div>
-
-    <div class="Row" style="flex: 1 1 0">
-
         <!-- #region WEIGHTS TABLE --><div class="Box" style="flex: 1 1 0; box-shadow: inset 0 0 0 0; padding: 0px;">
 
             <div class="Row" style="flex: 1 1 0">
@@ -102,7 +94,7 @@
                 <div class="Output right borders" id="rearBagArm" style="flex:  1 1 0;">_ _</div>
                 <div class="Output right borders" id="rearBagMoment" style="flex:  1 1 0;">_ _</div>
             </div> 
-            <div class="Row" style="flex: 1 1 0">
+            <div class="Row" style="flex: 1 1 0; background-color: var(--colorTableEmphasis);">
                 <div class="Output left borders" style="flex:  1 1 0;">ZFM</div>
                 <div class="Output right borders" id="zfmMass" style="flex:  1 1 0;">_ _</div>
                 <div class="Output right borders" id="zfmArm" style="flex:  1 1 0;">_ _</div>
@@ -119,11 +111,107 @@
                 <div class="Output right borders" id="rmMass" style="flex:  1 1 0;">_ _</div>
                 <div class="Output right borders" id="rmArm" style="flex:  1 1 0;">_ _</div>
                 <div class="Output right borders" id="rmMoment" style="flex:  1 1 0;">_ _</div>
-            </div>                                               
+            </div>         
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left borders" style="flex:  1 1 0;">TAXI F</div>
+                <div class="Output right borders" id="taxiFuelMass" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="taxiFuelArm" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="taxiFuelMoment" style="flex:  1 1 0;">_ _</div>
+            </div>    
+            <div class="Row" style="flex: 1 1 0; background-color: var(--colorTableEmphasis);">
+                <div class="Output left borders" style="flex:  1 1 0;">TOM</div>
+                <div class="Output right borders" id="takeoffMass" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="takeoffArm" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="takeoffMoment" style="flex:  1 1 0;">_ _</div>
+            </div>   
+            <div class="Row" style="flex: 1 1 0">
+                <div class="Output left borders" style="flex:  1 1 0;">TRIP F</div>
+                <div class="Output right borders" id="tripFuelMass" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="tripFuelArm" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="tripFuelMoment" style="flex:  1 1 0;">_ _</div>
+            </div>
+            <div class="Row" style="flex: 1 1 0; background-color: var(--colorTableEmphasis);">
+                <div class="Output left borders" style="flex:  1 1 0;">LM</div>
+                <div class="Output right borders" id="landingMass" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="landingArm" style="flex:  1 1 0;">_ _</div>
+                <div class="Output right borders" id="landingMoment" style="flex:  1 1 0;">_ _</div>
+            </div>                                                                                       
         <!-- #endregion -->
         </div>
 
-        <!-- #region FUEL CALCULATIONS --><div class="Box" style="flex: 1 1 0">
+    </div>
+
+    <div class="Row" style="flex: 1 1 0">
+
+        <!-- #region LOADING GRAPH --><div class="Box" style="flex: 1 1 0">
+            <div id="cgEnvelopeBox" style="flex: 1 1 0; min-width: 0; min-height: 0; position: relative; overflow: hidden;">
+            <canvas id="cgEnvelopeCanvas" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%;"></canvas>
+            </div>      
+        <!-- #endregion -->
+        </div>
+
+        <!-- #region FUEL CALCULATIONS --><div class="Box" style="flex: 1 1 0; box-shadow: inset 0 0 0 0; padding: 0px;">
+
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left" style="flex:  1 1 0;"></div>
+            <div class="Output right borders" style="flex:  1 1 0;">FUEL</div>
+            <div class="Output right borders" style="flex:  1 1 0;">TIME</div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Special left" style="flex:  1 1 0;"></div>
+            <div class="Special right borders" style="flex:  1 1 0;">L</div>
+            <div class="Special right borders" style="flex:  1 1 0;">HH:MM</div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left borders" style="flex:  1 1 0;">TAXI</div>
+            <div class="Output right borders" id="taxiFuel" style="flex:  1 1 0;">_ _</div>
+            <div class="Output right borders" id="taxiFuelTime" style="flex:  1 1 0;">_ : _</div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left borders" style="flex:  1 1 0;">TRIP</div>
+            <div class="Output right borders" id="tripFuel" style="flex:  1 1 0;">_ _</div>
+            <div class="Output right borders" id="tripFuelTime" style="flex:  1 1 0;">_ : _</div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left borders" style="flex:  1 1 0;">CONTING</div>
+            <div class="Output right borders" id="contFuel" style="flex:  1 1 0;">_ _</div>
+            <div class="Output right borders" id="contFuelTime" style="flex:  1 1 0;">_ : _</div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left borders" style="flex:  1 1 0;">ALTN</div>
+            <div class="Output right borders" id="altnFuel" style="flex:  1 1 0;">_ _</div>
+            <div class="Output right borders" id="altnFuelTime" style="flex:  1 1 0;">_ : _</div>
+        </div>
+        <div class="Row" style="flex: 1 1 0; background-color: var(--colorTableEmphasis);">
+            <div class="Output left borders" style="flex:  1 1 0;">FINAL RES</div>
+            <div class="Output right borders" id="finalRes" style="flex:  1 1 0;">_ _</div>
+            <div class="Output right borders" id="finalResTime" style="flex:  1 1 0;">_ : _</div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left borders" style="flex:  1 1 0;">EXTRA</div>
+            <div class="Output right borders" id="extraFuel" style="flex:  1 1 0;">_ _</div>
+            <div class="Output right borders" id="extraFuelTime" style="flex:  1 1 0;">_ : _</div>
+        </div>
+        <div class="Row" style="flex: 1 1 0; background-color: var(--colorTableEmphasis);">
+            <div class="Output left borders" style="flex:  1 1 0;">MIN REQ</div>
+            <div class="Output right borders" id="minRequired" style="flex:  1 1 0;">_ _</div>
+            <div class="Output right borders" id="minRequiredTime" style="flex:  1 1 0;">_ : _</div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left borders" style="flex:  1 1 0;">FOB</div>
+            <div class="Output right borders" id="blockFuel" style="flex:  1 1 0;">_ _</div>
+            <div class="Output right borders" id="blockFuelTime" style="flex:  1 1 0;">_ : _</div>
+        </div>
+        <div class="Row" style="flex: 1 1 0">
+            <div class="Output left borders" style="flex:  1 1 0;">UNNEEDED</div>
+            <div class="Output right borders" id="unneededFuel" style="flex:  1 1 0;">_ _</div>
+            <div class="Output right borders" id="unneededFuelTime" style="flex:  1 1 0;">_ : _</div>
+        </div>
+        <div class="Row" style="flex: 1 1 0; background-color: var(--colorTableEmphasis);">
+            <div class="Output left borders" style="flex:  1 1 0;">DIVERSION</div>
+            <div class="Output right borders" id="diversionFuel" style="flex:  1 1 0;">_ _</div>
+            <div class="Output right borders" id="diversionFuelTime" style="flex:  1 1 0;">_ : _</div>
+        </div>                                                                        
         <!-- #endregion -->
         </div>
 
@@ -131,3 +219,5 @@
 
 
 </div>
+
+
