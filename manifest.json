@@ -2,7 +2,7 @@
   "name": "EFB Flight Bag",
   "short_name": "EFB",
   "description": "Electronic Flight Bag web-app",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#20124D",
