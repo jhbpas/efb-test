@@ -1,4 +1,4 @@
-const CACHE_NAME = "efb-cache-v3";
+const CACHE_NAME = "efb-cache-v4";
 
 // Pas deze lijst aan met jouw echte HTML-, CSS-, JS- en tab-bestanden
 const PRECACHE_ASSETS = [
@@ -6,10 +6,10 @@ const PRECACHE_ASSETS = [
   "./index.html",
   "./style.css",
   "./app.js",
-  "./input.html",
-  "./loading.html",
-  "./weather.html",
-  "./settings.html"
+  //"./input.html",
+  //"./loading.html",
+  //"./weather.html",
+  //"./settings.html"
   // Voeg hier je tabbladen aan toe, bijvoorbeeld:
   // "./tabs/flightplan.html",
   // "./tabs/weight-balance.html",
