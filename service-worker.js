@@ -1,4 +1,4 @@
-const CACHE_NAME = "efb-cache-v5";
+const CACHE_NAME = "efb-cache-v6";
 
 // Vul hier de exacte paden in van alle bestanden die direct offline moeten werken
 // (inclusief HTML-tabbladen die via fetch() / loadScreen() worden geladen).
