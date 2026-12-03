@@ -1,4 +1,4 @@
-const CACHE_NAME = "efb-cache-v2";
+const CACHE_NAME = "efb-cache-v3";
 
 // Pas deze lijst aan met jouw echte HTML-, CSS-, JS- en tab-bestanden
 const PRECACHE_ASSETS = [
